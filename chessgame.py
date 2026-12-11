@@ -41,7 +41,6 @@ class Chess:
             ct = 8 - int(moveTo[1])
 
             piece = self.grid[cf][self.notations[rf]]
-            self.board()
             if(self.player == 'White'):
                 if self.grid[ct][self.notations[rt]] in self.white:
                     print("Can't occupy space! Invalid Move! ")
@@ -49,31 +48,33 @@ class Chess:
             else:
                 if self.grid[ct][self.notations[rt]] in self.black:
                     print("Can't occupy space! Invalid Move! ")
-                    return
-                
-            
-
-            if self.player == "White":
-                self.player = "Black"
-            else:
-                self.player = "White"
-            
+                    return        
             if(self.grid[cf][self.notations[rf]] != '.'):
                 self.grid[cf][self.notations[rf]] = '.'
                 self.grid[ct][self.notations[rt]] = piece
             else:
-                print('invalid move! ')
-                self.moves()
+                print('\ninvalid move! ')
+                return
 
-            
+            if self.player == "White":
+                self.player = "Black"
+            else:
+                self.player = "White"       
         except:
             print("Co-ordinates Exceeds")
-            
-        
 
 game = Chess()
-game.board()
-while True:
-    game.moves()
-    game.board()
-    print("\n")
+# game.board()
+if __name__ == "__main__":
+    print("""
+1. Game is based on notations of Chess grid: (For example:- e2, e4, e7,e5,....)
+2. Game will ask You "Move From" and "Move To" (For example:- Move from: e2, Move To: e4)
+3. There is no checks for valid moves and checkmate/check for king or how the pieces will move. So, do not cheat.
+""")
+    while True:
+        print("\nPrevious Turn: \n")
+        game.board()
+        play = input("Press (Enter) To Confirm / Type (q) To Quit: ")
+        if play == 'q':
+            break
+        game.moves()
